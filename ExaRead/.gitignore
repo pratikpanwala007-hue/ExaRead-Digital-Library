@@ -1,0 +1,21 @@
+# Secrets / local config
+includes/config.php
+.env
+
+# User-uploaded files (keep the folders, not the content)
+uploads/*
+!uploads/*/
+!uploads/.gitkeep
+!uploads/.htaccess
+uploads/*/*
+!uploads/*/.gitkeep
+
+# Local sample books / papers (large PDFs)
+books/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

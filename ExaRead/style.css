@@ -1,0 +1,202 @@
+/* =========================================================
+   ExaRead — Unified User-Side Stylesheet
+   TYBCA Group Project #308
+   Loaded on every user-facing page via includes/header.php
+   ========================================================= */
+
+:root {
+  --er-navy: #0f4c81;
+  --er-navy-dark: #0a3a63;
+  --er-teal: #1abc9c;
+  --er-teal-dark: #149c81;
+  --er-bg: #f6f8fb;
+  --er-text: #212934;
+  --er-muted: #6b7685;
+  --er-border: #e6eaf0;
+  --er-radius: 14px;
+  --er-shadow: 0 4px 16px rgba(15, 76, 129, 0.08);
+  --er-gradient: linear-gradient(135deg, var(--er-navy), var(--er-teal));
+}
+
+body {
+  background-color: var(--er-bg);
+  color: var(--er-text);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ---------- Brand / navbar ---------- */
+.er-navbar {
+  background: var(--er-gradient);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+
+.er-navbar .navbar-brand {
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+/* ExaRead logo: same badge image used site-wide (navbar on every page,
+   admin sidebar, login/register cards). Fixed height + auto width keeps
+   it crisp and never stretched, and it stays vertically centered in the
+   navbar at any screen size. */
+.er-brand {
+  display: inline-flex;
+  align-items: center;
+}
+
+.er-logo {
+  height: 56px;
+  width: auto;
+  display: block;
+  border-radius: 50%;
+}
+
+@media (max-width: 991.98px) {
+  .er-logo {
+    height: 44px;
+  }
+}
+
+.er-navbar .nav-link {
+  color: rgba(255,255,255,0.88) !important;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem !important;
+  border-radius: 8px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.er-navbar .nav-link.active,
+.er-navbar .nav-link:hover {
+  background-color: rgba(255,255,255,0.16);
+  color: #fff !important;
+}
+
+.er-navbar .btn-admin-link {
+  background-color: #ffc107;
+  color: #212934;
+  font-weight: 700;
+}
+
+.er-navbar .btn-admin-link:hover {
+  background-color: #ffca2c;
+  color: #212934;
+}
+
+/* ---------- Generic layout helpers ---------- */
+.er-page {
+  min-height: 70vh;
+}
+
+.er-hero {
+  background: var(--er-gradient);
+  color: #fff;
+  border-radius: 0 0 24px 24px;
+  padding: 56px 0;
+}
+
+.er-card {
+  border: none;
+  border-radius: var(--er-radius);
+  box-shadow: var(--er-shadow);
+  background: #fff;
+}
+
+.er-card:hover.er-card-hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15,76,129,0.14);
+}
+
+.er-card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.er-badge-soft {
+  background-color: #eef2f7;
+  color: var(--er-navy);
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  display: inline-block;
+}
+
+.er-avatar-circle {
+  width: 80px;
+  height: 80px;
+  background-color: var(--er-navy);
+  color: #fff;
+  font-size: 32px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 auto 15px auto;
+}
+
+/* ---------- Buttons ---------- */
+.btn-er-primary {
+  background: var(--er-navy);
+  border-color: var(--er-navy);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-er-primary:hover {
+  background: var(--er-navy-dark);
+  border-color: var(--er-navy-dark);
+  color: #fff;
+}
+
+.btn-er-teal {
+  background: var(--er-teal);
+  border-color: var(--er-teal);
+  color: #fff;
+  font-weight: 600;
+}
+.btn-er-teal:hover {
+  background: var(--er-teal-dark);
+  border-color: var(--er-teal-dark);
+  color: #fff;
+}
+
+/* ---------- Book / document cards ---------- */
+.er-cover-placeholder {
+  height: 190px;
+  background-color: #eef2f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Auth pages ---------- */
+.er-auth-wrap {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.er-auth-card {
+  max-width: 460px;
+  width: 100%;
+}
+
+/* ---------- Footer ---------- */
+.er-footer {
+  border-top: 1px solid var(--er-border);
+  background: #fff;
+  color: var(--er-muted);
+}
+
+/* ---------- Misc ---------- */
+.er-stat-card {
+  border-radius: var(--er-radius);
+  padding: 1.25rem;
+  color: #fff;
+  box-shadow: var(--er-shadow);
+}
